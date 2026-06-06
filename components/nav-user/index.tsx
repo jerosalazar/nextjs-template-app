@@ -2,15 +2,10 @@
 
 import {
   BadgeCheck,
-  Bell,
   ChevronsUpDown,
-  CreditCard,
-  LogOut,
-  Sparkles,
+  LogOut
 } from "lucide-react"
 
-import { useClerk } from "@clerk/nextjs"
-import Link from "next/link"
 import {
   Avatar,
   AvatarFallback,
@@ -31,6 +26,8 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar"
+import { useClerk } from "@clerk/nextjs"
+import Link from "next/link"
 
 export function NavUser({
   user,
@@ -91,30 +88,9 @@ export function NavUser({
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
               <DropdownMenuItem asChild>
-                <Link href="/settings/billing" className="w-full">
-                  <Sparkles className="mr-2" />
-                  Upgrade to Pro
-                </Link>
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuItem asChild>
                 <Link href="/settings/account" className="w-full">
                   <BadgeCheck className="mr-2" />
                   Account
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <Link href="/settings/billing" className="w-full">
-                  <CreditCard className="mr-2" />
-                  Billing
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <Link href="/settings/notifications" className="w-full">
-                  <Bell className="mr-2" />
-                  Notifications
                 </Link>
               </DropdownMenuItem>
             </DropdownMenuGroup>

@@ -1,0 +1,11 @@
+{
+  "dashboard": {
+    "title": "Welcome"
+  },
+  "general": {
+    "userMenu": {
+      "light": "Theme: Light",
+      "dark": "Theme: Dark"
+    }
+  }
+}

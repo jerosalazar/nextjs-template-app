@@ -87,3 +87,20 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 This project is open source and available under the MIT license.
 
+## For spanish clerk's sign in
+```
+<ClerkProvider localization={{
+   ...esES,
+   signIn: {
+      ...esES.signIn,
+      start: {
+      title: "Iniciar sesión",
+      subtitle: "Ingresa tu correo electrónico y contraseña para iniciar sesión",
+      },
+      password: {
+      ...esES?.signIn?.password,
+      subtitle: "Ingresa tu contraseña para iniciar sesión",
+      },
+   },
+}}>
+```

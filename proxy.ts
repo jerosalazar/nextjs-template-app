@@ -1,12 +1,8 @@
+import { protectedRoutePatterns } from "@/lib/routes/protected-routes";
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 
-const isProtectedRoute = createRouteMatcher([
-  "/dashboard(.*)",
-  "/app-page2(.*)",
-  "/settings/(.*)",
-  "/with-subitems(.*)",
-]);
+const isProtectedRoute = createRouteMatcher([...protectedRoutePatterns]);
 
 export default clerkMiddleware(async (auth, req) => {
   const { userId } = await auth();
