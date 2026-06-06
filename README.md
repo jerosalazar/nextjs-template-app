@@ -1,23 +1,20 @@
-# Next.js SAAS Starter Template 
+# Next.js Starter Template 
 
-A modern starter template built with Next.js 16, Clerk, and shadcn/ui components. This template provides everything you need to quickly bootstrap a web application with secure authentication, beautiful UI components, and best practices built-in.
-
-![starter](https://github.com/user-attachments/assets/ea030114-653d-4a8b-88e3-d52bb772e553)
+A starter template built with Next.js 16, Clerk, drizzle, i18n and shadcn/ui components. This template provides everything you need to quickly bootstrap a web application with secure authentication, beautiful UI components, and best practices built-in. Forked and based on [this repo](https://github.com/fedilayoub/next-shadcn-clerk-starter)
 
 
 ## Overview
 
 This starter template solves common authentication challenges and provides a solid foundation for building web applications. It includes:
 
-- Complete authentication flows (Sign In, Sign Up, Password Reset) using custom clerk auth components
-- Email verification system
+- Basic sign in with Clerk
 - Responsive and accessible UI components
-- Multiple demo pages ready to customize for your specific needs
 - Dark/Light mode theming
 - TypeScript support
 - Modern development tools
-
-  ![starter_dash](https://github.com/user-attachments/assets/eeda326a-15b5-4eea-aa77-a16ec48a73f9)
+- Drizzle DB ORM
+- i18n with next-intl
+- public/protected automatic routing with generate-protected-routes script
 
 
 ## Tech Stack
@@ -29,22 +26,29 @@ This starter template solves common authentication challenges and provides a sol
 - **Icons**: Lucide React
 - **Theme**: next-themes for dark/light mode
 - **Development**: TypeScript, ESLint
+- **ORM**: Drizzle
+- **I18n**: next-intl
 
 ## Getting Started
 
 1. Clone the repository
-2. Install dependencies:
+2. (Optional) Remove remote origin
+   ```bash
+   git remote remove origin
+   ```
+3. Install dependencies:
    ```bash
    pnpm install
    ```
-3. Set up your environment variables:
+4. Set up your environment variables:
    Create a `.env.local` file with your Clerk credentials:
    ```
    NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=your_publishable_key
    CLERK_SECRET_KEY=your_secret_key
+   DATABASE_URL=
    ```
 
-4. Run the development server:
+5. Run the development server:
    ```bash
    pnpm run dev
    ```
@@ -52,43 +56,24 @@ This starter template solves common authentication challenges and provides a sol
 ## Available Scripts
 
 - `pnpm run dev` - Starts development server with Turbopack
+- `pnpm run generate:routes` - Generates a list of protected routes based on folder structure
 - `pnpm run build` - Creates production build
 - `pnpm run start` - Starts production server
 - `pnpm run lint` - Runs ESLint
-
-## Features
-
-### Authentication
-- Email/Password authentication
-- Email verification flow
-- Password reset functionality
-- Protected routes
-- Authentication state management
-
-### UI/UX
-- Responsive design for all screen sizes
-- Dark/Light mode support
-- Loading states and animations
-- Clean and modern UI components
-- Accessible components using Radix UI
-
-### Development
-- TypeScript for type safety
-- ESLint configuration
-- Modern development setup with Turbopack
-- Organized project structure
-- Ready-to-use UI components
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## License
 
 This project is open source and available under the MIT license.
 
-## For spanish clerk's sign in
-```
+## Customization
+
+### Spanish clerk sign in
+With this code, the sign in component renders in spanish
+
+```ts
+// app/layout.tsx
+
+...
 <ClerkProvider localization={{
    ...esES,
    signIn: {
@@ -103,4 +88,5 @@ This project is open source and available under the MIT license.
       },
    },
 }}>
+...
 ```
