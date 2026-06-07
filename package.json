@@ -6,8 +6,8 @@
   "scripts": {
     "generate:routes": "tsx scripts/generate-protected-routes.ts",
     "watch:routes": "chokidar \"app/(protected)\" -c \"pnpm generate:routes\"",
-    "predev": "pnpm generate:routes",
-    "dev": "concurrently \"next dev\" \"pnpm watch:routes\"",
+    "dev:next": "next dev",
+    "dev": "pnpm generate:routes && concurrently -k -n next,routes \"pnpm dev:next\" \"pnpm watch:routes\"",
     "prebuild": "pnpm generate:routes",
     "build": "next build",
     "start": "next start",
